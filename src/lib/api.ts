@@ -7,7 +7,7 @@ import type {
   User,
 } from './types';
 
-const API_URL = import.meta.env.VITE_API_URL as string;
+const API_URL = (import.meta.env.VITE_API_URL as string) || 'http://localhost:5000';
 const TOKEN_KEY = 'chat_token';
 
 export function getToken(): string | null {
