@@ -8,7 +8,11 @@ import { Group } from '../models/index.js';
  */
 export function initSocket(httpServer) {
   const io = new Server(httpServer, {
-    cors: { origin: env.clientOrigin, methods: ['GET', 'POST', 'DELETE'] },
+    cors: {
+      origin: env.clientOrigins,
+      methods: ['GET', 'POST', 'DELETE'],
+      credentials: true,
+    },
   });
 
   io.use(socketAuthMiddleware);
